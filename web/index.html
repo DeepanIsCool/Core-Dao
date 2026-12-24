@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoteDao: count the votes by either rule</title>
+  <meta name="description" content="Spend 100 credits on a proposal and see what the votes cost, under the first version of the VoteDao contract and under the fixed one. No wallet and no chain.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f6faf5' d='M0 0h16v16H0z'/%3E%3Cpath fill='%232447b5' d='M1 1h9v9H1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- "Against" is a hatch and "for" is solid, so the two never depend on colour. -->
+  <svg class="defs" aria-hidden="true">
+    <pattern id="hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path class="hatch-ground" d="M0 0h2.4v2.4H0z"/><path class="hatch-line" d="M0 0h1v2.4H0z"/>
+    </pattern>
+  </svg>
+
+  <header>
+    <p>VoteDao</p>
+    <a href="https://github.com/DeepanIsCool/Core-Dao">Contract, tests and README</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Ten votes cost 100 credits. Sent one at a time, so did a hundred.</h1>
+      <p>In the VoteDao contract, n votes on a proposal should cost n&nbsp;&times;&nbsp;n credits. The first version charged each
+        call by itself, so small calls got round that. Cast some votes here and both rules count the same calls. The sheet
+        shows the rule you choose.</p>
+    </section>
+
+    <fieldset class="proposals">
+      <legend>Choose a proposal: 100 credits on each</legend>
+    </fieldset>
+
+    <section class="count" aria-label="The count">
+      <fieldset class="rules">
+        <legend>Count your calls by</legend>
+        <label>
+          <input type="radio" name="rule" value="fixed" checked>
+          <span class="rule-name"><strong>The fixed rule</strong> <span>charges the running total</span></span>
+          <span class="figures" data-figures="fixed"></span>
+        </label>
+        <label>
+          <input type="radio" name="rule" value="old">
+          <span class="rule-name"><strong>The first version</strong> <span>charges each call by itself</span></span>
+          <span class="figures" data-figures="old"></span>
+        </label>
+      </fieldset>
+
+      <figure>
+        <svg id="sheet" viewBox="-3.6 -8.6 107.2 112.2" role="img"></svg>
+        <figcaption><span id="caption"></span> <span id="left"></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="cast" aria-label="Cast votes">
+      <label for="votes">Votes in the next call</label>
+      <input type="range" id="votes" min="1" max="10" value="3" aria-describedby="price working">
+      <p class="price" id="price"></p>
+      <p class="working" id="working"></p>
+      <div class="buttons">
+        <button type="button" class="vote" data-support="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="for" d="M0 0h10v10H0z"/></svg>Vote for</button>
+        <button type="button" class="vote" data-support="false"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="against" d="M.4 .4h9.2v9.2H.4z"/></svg>Vote against</button>
+      </div>
+      <p id="status" role="status"><span id="said"></span> <span id="both"></span></p>
+      <div class="splits" role="group" aria-labelledby="splits-label">
+        <p id="splits-label">Or replace your calls on this proposal with</p>
+        <button type="button" data-split="100 1">100 calls of 1</button>
+        <button type="button" data-split="25 2">25 calls of 2</button>
+        <button type="button" data-split="4 5">4 calls of 5</button>
+        <button type="button" data-split="1 10">1 call of 10</button>
+        <button type="button" data-split="0 0">No calls</button>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Limits</h2>
+      <ul>
+        <li>The fixed rule counts by address. One person with a hundred addresses can still get a hundred votes for 100
+          credits. The contract has no way to tell.</li>
+        <li>The 100 credits are for one proposal and do not carry over, so voting on one never leaves you with less for another.</li>
+        <li>This is only the arithmetic of the contract's <code>vote</code> function, worked out in your browser. There is no wallet
+          and no chain, and nothing is stored or sent. The proposals are made up.</li>
+        <li>In May 2025 the README linked a transaction on the Core test network as this contract. The code it deployed, if
+          any, has not been checked. The contract file was not changed between then and this fix, so if that file is what
+          was deployed, the copy there has the old rule. The fixed contract has not been deployed.</li>
+      </ul>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">The count needs JavaScript. The rule and its tests are in the repository linked above.</p></noscript>
+  <script src="rule.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

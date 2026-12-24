@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.17;
 
-/// @title VoteDao with Quadratic Voting
+/// @title The first version of VoteDao, May 2025
+/// @dev   Kept so the tests can show the fault. Do not deploy it: vote() charges each call on its own.
+///        Only this comment and the contract's name differ from the original file.
 /// @notice Users get a fixed budget of voting credits per proposal.  
 ///         Casting n votes costs n² credits, curbing large vote dumps.
-contract VoteDao {
+contract VoteDaoOld {
     struct Proposal {
         string description;
         uint256 deadline;           // timestamp when voting ends
